@@ -92,8 +92,8 @@
   },
   "runtime": {
     "file": "bladder.glb",
-    "bytes": 1817148,
-    "sha256": "9158f6c722457de2404dea34e77f76039b4a864bb51f16ac413efc26612cec65"
+    "bytes": 456148,
+    "sha256": "a2c2d197282ab80bd07e6f063b7a0c44ee5cbe386fe5d44db52e04ade480124a"
   },
   "structures": [
     {

@@ -1,9 +1,10 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferGeometry, Float32BufferAttribute, Color } from 'three'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 // Keep the explorer on the pelvis. The ureters run up to the kidneys, so only
 // their pelvic course is kept: faces with any vertex above the top of the
@@ -151,7 +152,7 @@ for (const { structure, positions, indices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/bladder.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D',
